@@ -5,15 +5,39 @@ title: OpenCodeReview
 icon: snap/gui/opencodereview.png
 summary: AI-powered code reviews from your terminal
 description: |
-  OpenCodeReview reviews Git changes or scans source files using a configured
-  AI provider. It includes configurable review rules, structured reports,
-  saved sessions, and a local browser viewer.
+  OpenCodeReview reviews Git changes or scans source files using an AI
+  provider. It includes configurable review rules, structured reports, saved
+  sessions and a local browser viewer.
 
-  To use the upstream ocr command name, run:
-    sudo snap alias opencodereview.ocr ocr
+  **Requirements**
 
-  Configure a provider with ocr config provider, review Git changes with
-  ocr review, or scan source files with ocr scan.
+  You need an API key for an AI provider, or a ChatGPT account.
+
+  **Getting started**
+
+  Choose a provider, then review the changes in your project:
+
+     opencodereview.ocr config provider
+     cd ~/my-project
+     opencodereview.ocr review
+
+  To sign in with ChatGPT instead:
+
+     opencodereview.ocr auth login --provider chatgpt
+
+  To type ocr instead of opencodereview.ocr, run:
+
+     sudo snap alias opencodereview.ocr ocr
+
+  **Settings**
+
+  Settings and sessions are stored in
+  ~/snap/opencodereview/common/.opencodereview.
+
+  **Access**
+
+  OpenCodeReview can review projects in your home directory. Credentials and
+  programs installed on your system are not available to it.
 license: Apache-2.0
 grade: stable
 confinement: strict
